@@ -73,10 +73,15 @@ cp .env.example .env
 
 Daftar variabel yang diperlukan di `.env`:
 ```env
-DATABASE_URL="postgresql://postgres.<PROJECT_REF>:<PASSWORD>@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres?pgbouncer=true"
-DIRECT_URL="postgresql://postgres.<PROJECT_REF>:<PASSWORD>@aws-1-ap-southeast-1.pooler.supabase.com:5432/postgres"
+# 1. Koneksi Transaction Pooler (Port 6543 + pgbouncer) untuk runtime aplikasi & Vercel Serverless
+DATABASE_URL="postgresql://postgres.<PROJECT_REF>:<PASSWORD>@aws-0-<REGION>.pooler.supabase.com:6543/postgres?pgbouncer=true"
+
+# 2. Koneksi Direct Database (Port 5432) khusus migrasi Prisma (db push / migrate)
+DIRECT_URL="postgresql://postgres:<PASSWORD>@db.<PROJECT_REF>.supabase.co:5432/postgres"
+
+# Kredensial Admin & Base URL Aplikasi
 ADMIN_USERNAME="admin"
-ADMIN_PASSWORD="PasswordKuat2026!"
+ADMIN_PASSWORD="GantiDenganPasswordKuat!"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 ```
 
