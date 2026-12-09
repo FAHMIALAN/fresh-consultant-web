@@ -60,7 +60,7 @@ Proyek ini memisahkan tanggung jawab setiap lapisan secara ketat (*Separation of
 
 ### 1. Clone Repository & Install Dependencies
 ```bash
-git clone https://github.com/USERNAME_ANDA/fresh-consultant-web.git
+git clone https://github.com/FAHMIALAN/fresh-consultant-web.git
 cd fresh-consultant-web
 npm install
 ```
