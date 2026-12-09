@@ -80,6 +80,21 @@ export function MultiStepRegistrationWizard({
   const toast = useToast();
 
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
+  const [stepDirection, setStepDirection] = useState<"forward" | "backward">(
+    "forward"
+  );
+  const [isShaking, setIsShaking] = useState(false);
+
+  const triggerShake = () => {
+    setIsShaking(true);
+    window.setTimeout(() => setIsShaking(false), 400);
+  };
+
+  const goToStep = (nextStep: 1 | 2 | 3) => {
+    setStepDirection(nextStep >= currentStep ? "forward" : "backward");
+    setFieldErrors({});
+    setCurrentStep(nextStep);
+  };
   const [formState, setFormState] = useState<WizardFormState>({
     courseId: initialCourseId,
     courseTitle: initialCourseTitle,
@@ -156,12 +171,12 @@ export function MultiStepRegistrationWizard({
       const firstMsg =
         Object.values(errors).flat()[0] ??
         "Mohon lengkapi informasi pelatihan sebelum melanjutkan.";
+      triggerShake();
       toast.error("Langkah 1 Belum Lengkap", firstMsg);
       return;
     }
 
-    setFieldErrors({});
-    setCurrentStep(2);
+    goToStep(2);
   };
 
   const handleNextFromStep2 = () => {
@@ -181,12 +196,12 @@ export function MultiStepRegistrationWizard({
       const firstMsg =
         Object.values(errors).flat()[0] ??
         "Mohon lengkapi data PIC dan preferensi pelaksanaan dengan benar.";
+      triggerShake();
       toast.error("Langkah 2 Belum Lengkap", firstMsg);
       return;
     }
 
-    setFieldErrors({});
-    setCurrentStep(3);
+    goToStep(3);
   };
 
   const handleFinalSubmit = async (event: React.FormEvent) => {
@@ -199,6 +214,7 @@ export function MultiStepRegistrationWizard({
     if (!step3Check.success) {
       const errors = mapZodFieldErrors(step3Check.error);
       setFieldErrors(errors);
+      triggerShake();
       toast.error(
         "Persetujuan Diperlukan",
         errors.agreeTerms?.[0] ?? "Centang pernyataan persetujuan data terlebih dahulu."
@@ -284,7 +300,12 @@ export function MultiStepRegistrationWizard({
 
   return (
     <>
-      <div className="mx-auto my-8 max-w-5xl overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/10 sm:my-12">
+      <div
+        className={cn(
+          "animate-hero-fade mx-auto my-8 max-w-5xl overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl shadow-slate-900/10 sm:my-12",
+          isShaking && "animate-shake"
+        )}
+      >
         <div className="grid grid-cols-1 lg:min-h-[560px] lg:grid-cols-12">
           {/* PANEL KIRI (~35% / 4 kolom di desktop, banner header di mobile) */}
           <div className="relative flex min-h-[210px] flex-col justify-between overflow-hidden bg-gradient-to-b from-[#07162B] via-[#0B2A52] to-[#135296] text-white lg:col-span-4 lg:min-h-full">
@@ -309,7 +330,7 @@ export function MultiStepRegistrationWizard({
               aria-hidden="true"
               viewBox="0 0 360 360"
               fill="none"
-              className="pointer-events-none absolute -right-12 -bottom-10 h-64 w-64 text-blue-300/20 lg:h-72 lg:w-72"
+              className="animate-float-slow pointer-events-none absolute -right-12 -bottom-10 h-64 w-64 text-blue-300/20 lg:h-72 lg:w-72"
             >
               <circle
                 cx="180"
@@ -409,7 +430,12 @@ export function MultiStepRegistrationWizard({
               {currentStep === 1 ? (
                 <div
                   key="step-1"
-                  className="animate-modal-in flex flex-1 flex-col"
+                  className={cn(
+                    "flex flex-1 flex-col",
+                    stepDirection === "forward"
+                      ? "animate-step-forward"
+                      : "animate-step-backward"
+                  )}
                 >
                   <div className="space-y-5">
                     {/* Baris 1: 2 Kolom (Judul Pelatihan + Jumlah Peserta) */}
@@ -573,7 +599,12 @@ export function MultiStepRegistrationWizard({
               {currentStep === 2 ? (
                 <div
                   key="step-2"
-                  className="animate-modal-in flex flex-1 flex-col"
+                  className={cn(
+                    "flex flex-1 flex-col",
+                    stepDirection === "forward"
+                      ? "animate-step-forward"
+                      : "animate-step-backward"
+                  )}
                 >
                   <div className="space-y-4">
                     {/* Baris 1: Nama PIC & Jabatan/Divisi */}
@@ -782,10 +813,7 @@ export function MultiStepRegistrationWizard({
                   <div className="mt-auto flex items-center justify-between pt-8">
                     <button
                       type="button"
-                      onClick={() => {
-                        setFieldErrors({});
-                        setCurrentStep(1);
-                      }}
+                      onClick={() => goToStep(1)}
                       className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-primary hover:text-brand-primary"
                     >
                       <ChevronLeft className="h-4 w-4" />
@@ -808,7 +836,12 @@ export function MultiStepRegistrationWizard({
               {currentStep === 3 ? (
                 <div
                   key="step-3"
-                  className="animate-modal-in flex flex-1 flex-col"
+                  className={cn(
+                    "flex flex-1 flex-col",
+                    stepDirection === "forward"
+                      ? "animate-step-forward"
+                      : "animate-step-backward"
+                  )}
                 >
                   <div className="space-y-4">
                     {/* Ringkasan Langkah 1 */}
@@ -820,7 +853,7 @@ export function MultiStepRegistrationWizard({
                         </span>
                         <button
                           type="button"
-                          onClick={() => setCurrentStep(1)}
+                          onClick={() => goToStep(1)}
                           className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-primary ring-1 ring-slate-200 transition-colors hover:bg-brand-soft"
                         >
                           <Edit3 className="h-3 w-3" />
@@ -864,7 +897,7 @@ export function MultiStepRegistrationWizard({
                         </span>
                         <button
                           type="button"
-                          onClick={() => setCurrentStep(2)}
+                          onClick={() => goToStep(2)}
                           className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-primary ring-1 ring-slate-200 transition-colors hover:bg-brand-soft"
                         >
                           <Edit3 className="h-3 w-3" />
@@ -969,10 +1002,7 @@ export function MultiStepRegistrationWizard({
                     <button
                       type="button"
                       disabled={isSubmitting}
-                      onClick={() => {
-                        setFieldErrors({});
-                        setCurrentStep(2);
-                      }}
+                      onClick={() => goToStep(2)}
                       className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-brand-primary hover:text-brand-primary disabled:opacity-60"
                     >
                       <ChevronLeft className="h-4 w-4" />

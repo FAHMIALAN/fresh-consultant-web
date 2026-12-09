@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { FormattedCourseDetail } from "@/controllers/course.controller";
 import { CourseCard } from "@/components/catalog";
+import { ScrollReveal } from "@/components/ui";
 import { StickySectionTabs } from "./StickySectionTabs";
 import { ModuleAccordion } from "./ModuleAccordion";
 import { ScheduleTable } from "./ScheduleTable";
@@ -80,7 +81,7 @@ export function CourseDetailView({ course }: CourseDetailViewProps) {
           </nav>
 
           {/* Kontainer Kartu Putih Hero */}
-          <div className="overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
+          <div className="animate-hero-fade overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm">
             <div className="grid grid-cols-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
               {/* Kolom Kiri */}
               <div className="lg:col-span-7">
@@ -400,8 +401,10 @@ export function CourseDetailView({ course }: CourseDetailViewProps) {
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {course.relatedCourses.map((related) => (
-                <CourseCard key={related.id} course={related} />
+              {course.relatedCourses.map((related, idx) => (
+                <ScrollReveal key={related.id} delayMs={idx * 70}>
+                  <CourseCard course={related} />
+                </ScrollReveal>
               ))}
             </div>
           </div>

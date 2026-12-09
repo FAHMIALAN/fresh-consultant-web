@@ -66,19 +66,28 @@ export function ModuleAccordion({ curriculum }: ModuleAccordionProps) {
               />
             </button>
 
-            {isOpen ? (
-              <ul className="divide-y divide-slate-200/70 bg-white/70 px-5 py-1">
-                {group.items.map((item, idx) => (
-                  <li
-                    key={`${group.code}-${idx}`}
-                    className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-slate-700"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <div
+              className={cn(
+                "grid transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              )}
+            >
+              <div className="overflow-hidden">
+                <ul className="divide-y divide-slate-200/70 bg-white/70 px-5 py-1">
+                  {group.items.map((item, idx) => (
+                    <li
+                      key={`${group.code}-${idx}`}
+                      className="flex items-start gap-3 py-3.5 text-sm leading-relaxed text-slate-700"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         );
       })}

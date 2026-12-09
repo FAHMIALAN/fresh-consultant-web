@@ -4,3 +4,4 @@
  */
 export * from "./ToastProvider";
 export * from "./SuccessTicketModal";
+export * from "./ScrollReveal";

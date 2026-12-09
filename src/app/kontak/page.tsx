@@ -10,6 +10,7 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Kontak Kami | PT FRESH GALANG MANDIRI (FRESH Consultant)",
@@ -22,7 +23,7 @@ export default function KontakPage() {
     <div className="bg-brand-surface py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Judul Halaman */}
-        <div className="max-w-2xl">
+        <div className="animate-hero-fade max-w-2xl">
           <p className="text-xs font-bold tracking-wider text-brand-primary uppercase">
             Hubungi Kami
           </p>
@@ -39,7 +40,7 @@ export default function KontakPage() {
         {/* Grid Kontak */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Info Kontak */}
-          <div className="space-y-5 lg:col-span-7">
+          <ScrollReveal variant="slide-left" className="space-y-5 lg:col-span-7">
             <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
               <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
                 <Building2 className="h-5 w-5 text-brand-primary" />
@@ -112,10 +113,10 @@ export default function KontakPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Kartu Ajakan ke Pendaftaran Bertahap */}
-          <div className="lg:col-span-5">
+          <ScrollReveal variant="slide-right" delayMs={100} className="lg:col-span-5">
             <div className="flex h-full flex-col justify-between rounded-3xl bg-brand-navy p-7 text-white shadow-xl sm:p-8">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-300">
@@ -151,7 +152,7 @@ export default function KontakPage() {
                 </Link>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </div>

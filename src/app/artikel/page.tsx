@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { ScrollReveal } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Artikel & Wawasan K3 | FRESH Consultant",
@@ -95,7 +96,7 @@ export default function ArtikelPage() {
   return (
     <div className="bg-brand-surface py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="animate-hero-fade max-w-2xl">
           <p className="text-xs font-bold tracking-wider text-brand-primary uppercase">
             Artikel &amp; Edukasi K3
           </p>
@@ -109,11 +110,14 @@ export default function ArtikelPage() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {ARTICLES.map((article) => (
-            <article
+          {ARTICLES.map((article, idx) => (
+            <ScrollReveal
               key={article.id}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+              delayMs={(idx % 3) * 80}
+              variant="fade-up"
+              className="h-full"
             >
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-primary/30 hover:shadow-lg hover:shadow-brand-primary/10">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                 <Image
                   src={article.imageUrl}
@@ -158,6 +162,7 @@ export default function ArtikelPage() {
                 </div>
               </div>
             </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

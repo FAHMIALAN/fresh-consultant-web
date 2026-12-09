@@ -14,6 +14,7 @@ import {
   HeroCatalog,
   Pagination,
 } from "@/components/catalog";
+import { ScrollReveal } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Program Pelatihan & Sertifikasi K3 | FRESH Consultant",
@@ -170,8 +171,14 @@ async function CatalogDynamicContent({
                 ) : (
                   <>
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {certData.items.map((course) => (
-                        <CourseCard key={course.id} course={course} />
+                      {certData.items.map((course, idx) => (
+                        <ScrollReveal
+                          key={course.id}
+                          delayMs={(idx % 6) * 45}
+                          variant="fade-up"
+                        >
+                          <CourseCard course={course} />
+                        </ScrollReveal>
                       ))}
                     </div>
 
@@ -199,7 +206,7 @@ async function CatalogDynamicContent({
                 aria-hidden="true"
                 viewBox="0 0 420 260"
                 fill="none"
-                className="pointer-events-none absolute right-0 bottom-0 h-56 w-auto text-blue-200/55 sm:h-72"
+                className="animate-float-slow pointer-events-none absolute right-0 bottom-0 h-56 w-auto text-blue-200/55 sm:h-72"
               >
                 <circle
                   cx="320"
@@ -246,8 +253,14 @@ async function CatalogDynamicContent({
                 ) : (
                   <>
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {nonCertData.items.map((course) => (
-                        <CourseCard key={course.id} course={course} />
+                      {nonCertData.items.map((course, idx) => (
+                        <ScrollReveal
+                          key={course.id}
+                          delayMs={(idx % 6) * 45}
+                          variant="fade-up"
+                        >
+                          <CourseCard course={course} />
+                        </ScrollReveal>
                       ))}
                     </div>
 

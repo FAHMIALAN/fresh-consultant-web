@@ -36,6 +36,15 @@ body {
   }
 }
 
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes modalFadeScale {
   from {
     opacity: 0;
@@ -47,14 +56,21 @@ body {
   }
 }
 
-.animate-toast-in {
-  animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.4;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(1rem);
+    transform: translateY(1.25rem);
   }
   to {
     opacity: 1;
@@ -62,12 +78,121 @@ body {
   }
 }
 
+@keyframes heroZoomSubtle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+@keyframes stepSlideForward {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes stepSlideBackward {
+  from {
+    opacity: 0;
+    transform: translateX(-1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shakeError {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-toast-progress {
+  transform-origin: left center;
+  animation: toastProgress linear forwards;
+}
+
 .animate-hero-fade {
   animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.animate-hero-zoom {
+  animation: heroZoomSubtle 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .animate-modal-in {
   animation: modalFadeScale 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-step-forward {
+  animation: stepSlideForward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-step-backward {
+  animation: stepSlideBackward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shake {
+  animation: shakeError 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-in,
+  .animate-toast-progress,
+  .animate-hero-fade,
+  .animate-hero-zoom,
+  .animate-modal-in,
+  .animate-drawer-in,
+  .animate-float-slow,
+  .animate-step-forward,
+  .animate-step-backward,
+  .animate-shake {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -2,7 +2,13 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Calendar, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  Calendar,
+  CheckCircle2,
+  Loader2,
+  ShieldCheck,
+} from "lucide-react";
 import {
   mapZodFieldErrors,
   quickRegistrationSchema,
@@ -60,6 +66,12 @@ export function QuickRegisterForm({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isShaking, setIsShaking] = useState(false);
+
+  const triggerShake = () => {
+    setIsShaking(true);
+    window.setTimeout(() => setIsShaking(false), 400);
+  };
 
   const [modalOpen, setModalOpen] = useState(false);
   const [ticketSummary, setTicketSummary] =
@@ -135,6 +147,7 @@ export function QuickRegisterForm({
       const firstErrorMessage =
         Object.values(mapped).flat()[0] ??
         "Mohon lengkapi seluruh kolom wajib dengan benar.";
+      triggerShake();
       toast.error("Validasi Pendaftaran Gagal", firstErrorMessage);
       return;
     }
@@ -198,6 +211,11 @@ export function QuickRegisterForm({
   const getFieldError = (field: string): string | undefined =>
     fieldErrors[field]?.[0];
 
+  const isFieldValid = (field: keyof FormValues): boolean =>
+    Boolean(touched[field]) &&
+    Boolean(values[field].trim()) &&
+    !getFieldError(field);
+
   return (
     <>
       <div
@@ -206,7 +224,8 @@ export function QuickRegisterForm({
           "sticky top-36 rounded-2xl border bg-white p-6 shadow-lg shadow-slate-900/5 transition-all duration-300",
           highlighted
             ? "border-brand-primary ring-4 ring-brand-primary/20"
-            : "border-slate-200/90"
+            : "border-slate-200/90",
+          isShaking && "animate-shake"
         )}
       >
         <div className="mb-5 border-b border-slate-100 pb-4">
@@ -228,22 +247,31 @@ export function QuickRegisterForm({
             >
               Nama Lengkap <span className="text-rose-500">*</span>
             </label>
-            <input
-              ref={fullNameInputRef}
-              id="qr-fullName"
-              name="fullName"
-              type="text"
-              value={values.fullName}
-              onChange={(e) => handleFieldChange("fullName", e.target.value)}
-              onBlur={() => handleFieldBlur("fullName")}
-              placeholder="Masukkan nama lengkap Anda"
-              className={cn(
-                "w-full rounded-full border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
-                getFieldError("fullName")
-                  ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
-                  : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
-              )}
-            />
+            <div className="relative">
+              <input
+                ref={fullNameInputRef}
+                id="qr-fullName"
+                name="fullName"
+                type="text"
+                value={values.fullName}
+                onChange={(e) => handleFieldChange("fullName", e.target.value)}
+                onBlur={() => handleFieldBlur("fullName")}
+                placeholder="Masukkan nama lengkap Anda"
+                className={cn(
+                  "w-full rounded-full border bg-white py-2.5 pr-10 pl-4 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
+                  getFieldError("fullName")
+                    ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+                    : isFieldValid("fullName")
+                      ? "border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15"
+                      : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
+                )}
+              />
+              {isFieldValid("fullName") ? (
+                <CheckCircle2 className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+              ) : getFieldError("fullName") ? (
+                <AlertCircle className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-rose-500" />
+              ) : null}
+            </div>
             {getFieldError("fullName") ? (
               <p className="mt-1 pl-2 text-xs text-rose-600">
                 {getFieldError("fullName")}
@@ -259,21 +287,32 @@ export function QuickRegisterForm({
             >
               Nama Perusahaan <span className="text-rose-500">*</span>
             </label>
-            <input
-              id="qr-companyName"
-              name="companyName"
-              type="text"
-              value={values.companyName}
-              onChange={(e) => handleFieldChange("companyName", e.target.value)}
-              onBlur={() => handleFieldBlur("companyName")}
-              placeholder="Masukkan nama perusahaan / instansi"
-              className={cn(
-                "w-full rounded-full border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
-                getFieldError("companyName")
-                  ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
-                  : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
-              )}
-            />
+            <div className="relative">
+              <input
+                id="qr-companyName"
+                name="companyName"
+                type="text"
+                value={values.companyName}
+                onChange={(e) =>
+                  handleFieldChange("companyName", e.target.value)
+                }
+                onBlur={() => handleFieldBlur("companyName")}
+                placeholder="Masukkan nama perusahaan / instansi"
+                className={cn(
+                  "w-full rounded-full border bg-white py-2.5 pr-10 pl-4 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
+                  getFieldError("companyName")
+                    ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+                    : isFieldValid("companyName")
+                      ? "border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15"
+                      : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
+                )}
+              />
+              {isFieldValid("companyName") ? (
+                <CheckCircle2 className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+              ) : getFieldError("companyName") ? (
+                <AlertCircle className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-rose-500" />
+              ) : null}
+            </div>
             {getFieldError("companyName") ? (
               <p className="mt-1 pl-2 text-xs text-rose-600">
                 {getFieldError("companyName")}
@@ -289,21 +328,30 @@ export function QuickRegisterForm({
             >
               Email <span className="text-rose-500">*</span>
             </label>
-            <input
-              id="qr-email"
-              name="email"
-              type="email"
-              value={values.email}
-              onChange={(e) => handleFieldChange("email", e.target.value)}
-              onBlur={() => handleFieldBlur("email")}
-              placeholder="nama@perusahaan.co.id"
-              className={cn(
-                "w-full rounded-full border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
-                getFieldError("email")
-                  ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
-                  : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
-              )}
-            />
+            <div className="relative">
+              <input
+                id="qr-email"
+                name="email"
+                type="email"
+                value={values.email}
+                onChange={(e) => handleFieldChange("email", e.target.value)}
+                onBlur={() => handleFieldBlur("email")}
+                placeholder="nama@perusahaan.co.id"
+                className={cn(
+                  "w-full rounded-full border bg-white py-2.5 pr-10 pl-4 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
+                  getFieldError("email")
+                    ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+                    : isFieldValid("email")
+                      ? "border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15"
+                      : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
+                )}
+              />
+              {isFieldValid("email") ? (
+                <CheckCircle2 className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+              ) : getFieldError("email") ? (
+                <AlertCircle className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-rose-500" />
+              ) : null}
+            </div>
             {getFieldError("email") ? (
               <p className="mt-1 pl-2 text-xs text-rose-600">
                 {getFieldError("email")}
@@ -319,23 +367,32 @@ export function QuickRegisterForm({
             >
               Nomor Telepon / WhatsApp <span className="text-rose-500">*</span>
             </label>
-            <input
-              id="qr-phoneWhatsapp"
-              name="phoneWhatsapp"
-              type="tel"
-              value={values.phoneWhatsapp}
-              onChange={(e) =>
-                handleFieldChange("phoneWhatsapp", e.target.value)
-              }
-              onBlur={() => handleFieldBlur("phoneWhatsapp")}
-              placeholder="Contoh: 081234567890"
-              className={cn(
-                "w-full rounded-full border bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
-                getFieldError("phoneWhatsapp")
-                  ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
-                  : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
-              )}
-            />
+            <div className="relative">
+              <input
+                id="qr-phoneWhatsapp"
+                name="phoneWhatsapp"
+                type="tel"
+                value={values.phoneWhatsapp}
+                onChange={(e) =>
+                  handleFieldChange("phoneWhatsapp", e.target.value)
+                }
+                onBlur={() => handleFieldBlur("phoneWhatsapp")}
+                placeholder="Contoh: 081234567890"
+                className={cn(
+                  "w-full rounded-full border bg-white py-2.5 pr-10 pl-4 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-none",
+                  getFieldError("phoneWhatsapp")
+                    ? "border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+                    : isFieldValid("phoneWhatsapp")
+                      ? "border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15"
+                      : "border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
+                )}
+              />
+              {isFieldValid("phoneWhatsapp") ? (
+                <CheckCircle2 className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-emerald-500" />
+              ) : getFieldError("phoneWhatsapp") ? (
+                <AlertCircle className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-rose-500" />
+              ) : null}
+            </div>
             {getFieldError("phoneWhatsapp") ? (
               <p className="mt-1 pl-2 text-xs text-rose-600">
                 {getFieldError("phoneWhatsapp")}
@@ -448,7 +505,7 @@ export function QuickRegisterForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-primary-hover disabled:cursor-not-allowed disabled:opacity-75"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary-hover hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:translate-y-0"
           >
             {isSubmitting ? (
               <>

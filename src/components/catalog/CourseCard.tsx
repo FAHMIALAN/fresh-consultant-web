@@ -20,7 +20,7 @@ export function CourseCard({ course }: CourseCardProps) {
   return (
     <Link
       href={`/pelatihan/${course.slug}`}
-      className="group flex items-center gap-3.5 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md"
+      className="group flex items-center gap-3.5 rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-brand-primary/35 hover:shadow-lg hover:shadow-brand-primary/10 active:translate-y-0"
     >
       {/* Thumbnail Kiri dengan Pill Badge Metode */}
       <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-slate-100 sm:w-32">

@@ -17,6 +17,7 @@ interface ToastItem {
   variant: ToastVariant;
   title: string;
   description?: string;
+  durationMs: number;
 }
 
 interface ToastContextValue {
@@ -54,7 +55,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       durationMs?: number;
     }) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-      setToasts((prev) => [...prev.slice(-3), { id, variant, title, description }]);
+      setToasts((prev) => [
+        ...prev.slice(-3),
+        { id, variant, title, description, durationMs },
+      ]);
 
       if (durationMs > 0) {
         window.setTimeout(() => {
@@ -98,55 +102,72 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               key={item.id}
               role="status"
               className={cn(
-                "animate-toast-in pointer-events-auto flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-xl shadow-slate-900/10",
+                "animate-toast-in pointer-events-auto relative overflow-hidden rounded-2xl border bg-white/95 shadow-xl shadow-slate-900/10 backdrop-blur-md",
                 isSuccess && "border-emerald-200",
                 isError && "border-rose-200",
                 !isSuccess && !isError && "border-blue-200"
               )}
             >
-              <div
-                className={cn(
-                  "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-                  isSuccess && "bg-emerald-50 text-emerald-600",
-                  isError && "bg-rose-50 text-rose-600",
-                  !isSuccess && !isError && "bg-blue-50 text-brand-primary"
-                )}
-              >
-                {isSuccess ? (
-                  <CheckCircle2 className="h-5 w-5" />
-                ) : isError ? (
-                  <AlertCircle className="h-5 w-5" />
-                ) : (
-                  <Info className="h-5 w-5" />
-                )}
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <p
+              <div className="flex items-start gap-3 p-4">
+                <div
                   className={cn(
-                    "text-sm font-semibold leading-snug",
-                    isSuccess && "text-emerald-950",
-                    isError && "text-rose-950",
-                    !isSuccess && !isError && "text-slate-900"
+                    "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
+                    isSuccess && "bg-emerald-50 text-emerald-600",
+                    isError && "bg-rose-50 text-rose-600",
+                    !isSuccess && !isError && "bg-blue-50 text-brand-primary"
                   )}
                 >
-                  {item.title}
-                </p>
-                {item.description ? (
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    {item.description}
+                  {isSuccess ? (
+                    <CheckCircle2 className="h-5 w-5" />
+                  ) : isError ? (
+                    <AlertCircle className="h-5 w-5" />
+                  ) : (
+                    <Info className="h-5 w-5" />
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={cn(
+                      "text-sm font-semibold leading-snug",
+                      isSuccess && "text-emerald-950",
+                      isError && "text-rose-950",
+                      !isSuccess && !isError && "text-slate-900"
+                    )}
+                  >
+                    {item.title}
                   </p>
-                ) : null}
+                  {item.description ? (
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {item.description}
+                    </p>
+                  ) : null}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => dismiss(item.id)}
+                  aria-label="Tutup notifikasi"
+                  className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => dismiss(item.id)}
-                aria-label="Tutup notifikasi"
-                className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              {/* Bilah progres hitung mundur notifikasi */}
+              {item.durationMs > 0 ? (
+                <div className="h-1 w-full bg-slate-100">
+                  <div
+                    style={{ animationDuration: `${item.durationMs}ms` }}
+                    className={cn(
+                      "animate-toast-progress h-full w-full",
+                      isSuccess && "bg-emerald-500",
+                      isError && "bg-rose-500",
+                      !isSuccess && !isError && "bg-brand-primary"
+                    )}
+                  />
+                </div>
+              ) : null}
             </div>
           );
         })}

@@ -10,6 +10,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import { ScrollReveal } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Tentang Kami | PT FRESH GALANG MANDIRI (FRESH Consultant)",
@@ -37,7 +38,7 @@ export default function TentangKamiPage() {
       {/* Bagian Hero */}
       <section className="relative overflow-hidden bg-brand-navy py-16 text-white sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-7">
+          <div className="animate-hero-fade lg:col-span-7">
             <p className="text-xs font-semibold tracking-wider text-blue-300 uppercase">
               Tentang Kami
             </p>
@@ -85,18 +86,17 @@ export default function TentangKamiPage() {
       {/* Statistik */}
       <section className="border-b border-slate-100 bg-brand-soft/70 py-10">
         <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {STATS.map((item) => (
-            <div
-              key={item.label}
-              className="rounded-2xl border border-blue-100 bg-white p-5 text-center shadow-2xs"
-            >
-              <p className="text-2xl font-extrabold text-brand-primary sm:text-3xl">
-                {item.value}
-              </p>
-              <p className="mt-1 text-xs font-medium text-slate-600 sm:text-sm">
-                {item.label}
-              </p>
-            </div>
+          {STATS.map((item, idx) => (
+            <ScrollReveal key={item.label} delayMs={idx * 75} variant="fade-up">
+              <div className="rounded-2xl border border-blue-100 bg-white p-5 text-center shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <p className="text-2xl font-extrabold text-brand-primary sm:text-3xl">
+                  {item.value}
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-600 sm:text-sm">
+                  {item.label}
+                </p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
