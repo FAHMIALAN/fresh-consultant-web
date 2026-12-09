@@ -5,6 +5,7 @@ Aplikasi web terpadu untuk katalog program pelatihan, detail kurikulum & jadwal,
 Dibangun menggunakan **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Prisma ORM**, **Zod**, dan **PostgreSQL (Supabase)** dengan pemisahan ketat arsitektur **MVC (Model-View-Controller)**.
 
 > **Live Demo (Vercel):** *(Tambahkan URL deployment Vercel Anda di sini setelah deploy)*
+> **Dibuat oleh:** [fahmialandevops@gmail.com](mailto:fahmialandevops@gmail.com)
 
 ---
 

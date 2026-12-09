@@ -139,7 +139,7 @@ body {
 }
 
 .animate-toast-in {
-  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: toastSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-toast-progress {
@@ -148,19 +148,23 @@ body {
 }
 
 .animate-hero-fade {
-  animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroFadeUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-hero-zoom {
-  animation: heroZoomSubtle 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: heroZoomSubtle 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-modal-in {
-  animation: modalFadeScale 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modalFadeScale 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dropdown-in {
+  animation: modalFadeScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-drawer-in {
-  animation: drawerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: drawerSlideIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-float-slow {
@@ -168,15 +172,15 @@ body {
 }
 
 .animate-step-forward {
-  animation: stepSlideForward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: stepSlideForward 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-step-backward {
-  animation: stepSlideBackward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: stepSlideBackward 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-shake {
-  animation: shakeError 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation: shakeError 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -185,6 +189,7 @@ body {
   .animate-hero-fade,
   .animate-hero-zoom,
   .animate-modal-in,
+  .animate-dropdown-in,
   .animate-drawer-in,
   .animate-float-slow,
   .animate-step-forward,

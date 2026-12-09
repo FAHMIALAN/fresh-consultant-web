@@ -180,9 +180,18 @@ export function Footer() {
 
         {/* Baris Hak Cipta & Ikon Media Sosial */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-xs text-slate-400">
-            Copyright 2026. PT FRESH GALANG MANDIRI
-          </p>
+          <div className="flex flex-col items-center gap-1 text-center text-xs text-slate-400 sm:items-start sm:text-left">
+            <p>Copyright 2026. PT FRESH GALANG MANDIRI</p>
+            <p>
+              Dibuat oleh{" "}
+              <a
+                href="mailto:fahmialandevops@gmail.com"
+                className="font-medium text-slate-300 transition-colors hover:text-white hover:underline"
+              >
+                fahmialandevops@gmail.com
+              </a>
+            </p>
+          </div>
 
           <div className="flex items-center gap-2.5">
             {/* LinkedIn */}

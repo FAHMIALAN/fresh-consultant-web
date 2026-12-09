@@ -68,7 +68,7 @@ export function ModuleAccordion({ curriculum }: ModuleAccordionProps) {
 
             <div
               className={cn(
-                "grid transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "grid transition-all duration-[1500ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
                 isOpen
                   ? "grid-rows-[1fr] opacity-100"
                   : "grid-rows-[0fr] opacity-0"

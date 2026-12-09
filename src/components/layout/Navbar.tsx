@@ -227,7 +227,7 @@ export function Navbar() {
                 {dropdownOpen ? (
                   <div
                     role="menu"
-                    className="animate-modal-in absolute top-full left-0 z-50 w-80 pt-2"
+                    className="animate-dropdown-in absolute top-full left-0 z-50 w-80 pt-2"
                   >
                     <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white p-2 shadow-xl shadow-slate-900/10">
                       {PELATIHAN_MENU.map((item) => {

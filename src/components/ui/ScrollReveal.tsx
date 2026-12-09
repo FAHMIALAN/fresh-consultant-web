@@ -14,11 +14,11 @@ interface ScrollRevealProps {
 }
 
 const HIDDEN_CLASSES: Record<RevealVariant, string> = {
-  "fade-up": "opacity-0 translate-y-6",
+  "fade-up": "opacity-0 translate-y-8",
   "fade-in": "opacity-0",
-  "scale-in": "opacity-0 scale-[0.97]",
-  "slide-left": "opacity-0 -translate-x-6",
-  "slide-right": "opacity-0 translate-x-6",
+  "scale-in": "opacity-0 scale-[0.95]",
+  "slide-left": "opacity-0 -translate-x-8",
+  "slide-right": "opacity-0 translate-x-8",
 };
 
 /**
@@ -76,7 +76,7 @@ export function ScrollReveal({
         transitionDelay: visible ? `${delayMs}ms` : "0ms",
       }}
       className={cn(
-        "transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
+        "transition-all duration-[1500ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
         visible
           ? "opacity-100 translate-x-0 translate-y-0 scale-100"
           : HIDDEN_CLASSES[variant],
