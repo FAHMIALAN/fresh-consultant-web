@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // Supabase Transaction Pooler (Port 6543)
+  directUrl = env("DIRECT_URL")   // Supabase Direct Connection (Port 5432) untuk migrasi
+}
+
+enum ProgramType {
+  SERTIFIKASI
+  NON_SERTIFIKASI
+}
+
+enum TrainingMethod {
+  ONLINE
+  OFFLINE
+  HYBRID
+}
+
+enum RegistrationType {
+  INDIVIDUAL_QUICK  // Pendaftaran cepat dari halaman detail pelatihan
+  CORPORATE_WIZARD  // Pendaftaran bertahap 3 langkah untuk korporat
+}
+
+enum RegistrationStatus {
+  PENDING
+  CONTACTED
+  CONFIRMED
+  CANCELLED
+}
+
+model Course {
+  id              String           @id @default(cuid())
+  slug            String           @unique
+  title           String
+  fullTitle       String
+  type            ProgramType      @default(SERTIFIKASI)
+  category        String           // "K3 Konstruksi", "K3 Umum", "K3 Listrik", "Lingkungan & ISO"
+  method          TrainingMethod   @default(ONLINE)
+  methodDetail    String           // Contoh: "Online / Offline (Blended)"
+  certType        String           // "Kemnaker RI", "BNSP", "Non-Sertifikasi"
+  location        String           // "Yogyakarta", "Jakarta", "Surabaya", "Online"
+  badgeText       String           // Contoh: "Terakreditasi Kemnaker RI • Sertifikat & Lisensi Resmi"
+  description     String           @db.Text
+  imageUrl        String
+  popularityScore Int              @default(80)
+  modules         Json             // Daftar modul: [{ group: "Kelompok Dasar", items: ["..."] }]
+  requirements    Json             // Daftar teks persyaratan peserta
+  facilities      Json             // Daftar teks fasilitas pelatihan
+  trainingMethods Json             // Daftar teks metode penyampaian
+  isPublished     Boolean          @default(true)
+  courseModules   CourseModule[]
+  schedules       CourseSchedule[]
+  registrations   Registration[]
+  testimonials    Testimonial[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([type, category, method, location])
+}
+
+model CourseModule {
+  id        String   @id @default(cuid())
+  courseId  String
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  group     String   // "Kelompok Dasar", "Kelompok Inti", "Kelompok Penunjang"
+  title     String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([courseId, order])
+}
+
+model CourseSchedule {
+  id             String         @id @default(cuid())
+  courseId       String
+  course         Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  startDate      DateTime
+  endDate        DateTime
+  dateLabel      String         // Contoh: "16 - 20 September 2026"
+  shortDateLabel String         // Contoh: "16 September 2026"
+  locationDetail String         // Contoh: "Yogyakarta (Training Center FGM)"
+  quotaTotal     Int            @default(20)
+  quotaRemaining Int            @default(12)
+  registrations  Registration[]
+  createdAt      DateTime       @default(now())
+
+  @@index([courseId, startDate])
+}
+
+model Registration {
+  id               String             @id @default(cuid())
+  ticketCode       String             @unique // Format: FGM-2026-8492
+  registrationType RegistrationType   @default(INDIVIDUAL_QUICK)
+  courseId         String?
+  course           Course?            @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  customCourseName String?            // Jika diisi bebas di Wizard Langkah 1
+  scheduleId       String?
+  schedule         CourseSchedule?    @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+  fullName         String             // Nama Lengkap Peserta / PIC
+  jobTitle         String?            // Jabatan PIC (Wizard Langkah 2)
+  companyName      String             // Nama Perusahaan (Wajib di semua form)
+  email            String
+  phoneWhatsapp    String
+  participantCount Int                @default(1)
+  preferredMethod  String?            // "In-House Training" | "Public Training" | "Online / Blended"
+  notes            String?            @db.Text
+  status           RegistrationStatus @default(PENDING)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@index([ticketCode])
+  @@index([status, createdAt])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  alumniName  String
+  roleCompany String
+  rating      Int      @default(5)
+  comment     String   @db.Text
+  createdAt   DateTime @default(now())
+
+  @@index([courseId])
+}
